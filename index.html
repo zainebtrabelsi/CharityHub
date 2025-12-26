@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MimiZozo Foundation</title>
+<link href="https://stackpath.bootstrapcdn.com/bootstrap/4.6.1/css/bootstrap.min.css" rel="stylesheet">
+<style>
+    /* GENERAL */
+    body {
+    font-family: 'Poppins', sans-serif;
+    background: #fdfdfd;
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+    }
+
+    header {
+    background: linear-gradient(135deg, #e26d8f, #d2b6be); /* Dégradé moderne */
+    padding: 15px 30px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    }
+
+    .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    }
+
+    .navbar .brand {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-family: 'Poppins', sans-serif;
+    }
+
+    .navbar .nav-right {
+    display: flex;
+    gap: 30px;
+    }
+
+    .nav-right a {
+    color: #fff;
+    font-weight: 600;
+    font-size: 16px;
+    text-transform: uppercase;
+    transition: 0.3s ease-in-out;
+    letter-spacing: 1px;
+    }
+
+    .nav-right a:hover {
+    color:  #5e2a3a;
+    text-decoration: none;
+    transform: translateY(-3px); /* Subtle hover effect */
+    }
+
+    .nav-right a:active {
+    color: #e26d8f; /* Accent color on click */
+    }
+
+    section {
+    padding: 80px 20px;
+    text-align: center;
+    }
+
+    h1 {
+    color: #5e2a3a;
+    font-size: 36px;
+    margin-bottom: 20px;
+    font-weight: 700;
+    position: relative;
+    display: inline-block;
+    }
+
+    h1::after {
+    content: "";
+    width: 60px;
+    height: 4px;
+    background: #e26d8f;
+    display: block;
+    margin: 10px auto 0;
+    border-radius: 2px;
+    }
+
+    p {
+    color: #666;
+    font-size: 18px;
+    margin-top: 20px;
+    max-width: 850px;
+    margin-left: auto;
+    margin-right: auto;
+    }
+
+    /* IMAGE SECTIONS */
+    .section-img {
+    width: 100%;
+    max-width: 700px;
+    margin: 30px auto 0;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    transition: transform 0.5s;
+    }
+
+    .section-img:hover {
+    transform: scale(1.03);
+    }
+
+    .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1s ease-out;
+    }
+
+    .fade-in.visible {
+    opacity: 1;
+    transform: none;
+    }
+
+    /* JOIN US CARDS */
+    #join-us {
+    background: #c99cb3;
+    }
+
+    .join-us-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 50px;
+    }
+
+    .join-us-half {
+        width: 320px;
+        height: 400px;
+        background-color: rgba(226, 109, 143, 0.9); /* couleur e26d8f avec 90% d'opacité */
+        border-radius: 15px;
+        overflow: hidden;
+        position: relative;
+        cursor: pointer;
+        transition: 0.3s;
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+    }
+
+
+    .join-us-half:hover {
+    transform: translateY(-10px) scale(1.05);
+    }
+
+    .photo {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: opacity 0.5s;
+    }
+
+    #donor-photo {
+    background-image: url("donor.png");
+
+    }
+
+    #charity-photo {
+    background-image: url('charity_owner.png');
+    }
+
+    .join-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #e26d8f;
+    color: #fff;
+    padding: 14px 30px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 10px;
+    opacity: 0;
+    transition: opacity 0.5s;
+    cursor: pointer;
+    }
+
+    .join-us-half:hover .photo {
+    opacity: 0.3;
+    }
+
+    .join-us-half:hover .join-button {
+    opacity: 1;
+    }
+
+    /* COUNTER */
+    #donation-counter {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #e26d8f;
+    margin-top: 20px;
+    }
+
+    /* FOOTER */
+    footer {
+    background-color: #d2b6be;
+    padding: 60px 0;
+    color: #5e2a3a;
+    }
+
+    .footer-section {
+    margin-bottom: 30px;
+    }
+
+    footer h4 {
+    font-weight: 700;
+    margin-bottom: 20px;
+    font-size: 22px;
+    position: relative;
+    }
+
+    footer h4::after {
+    content: "";
+    width: 40px;
+    height: 3px;
+    background: #e26d8f;
+    display: block;
+    margin-top: 10px;
+    }
+
+    footer p, footer li {
+    font-size: 15px;
+    }
+
+    footer ul li a {
+        color: #5e2a3a;
+        transition: color 0.3s ease;
+    }
+
+    footer ul li a:hover {
+        color: #e26d8f; 
+    }
+    .social a img {
+    width: 28px;
+    margin-right: 12px;
+    transition: transform 0.3s;
+    }
+
+    .social a:hover img {
+    transform: scale(1.3);
+    }
+
+    .container {
+    max-width: 1200px;
+    }
+
+    .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    }
+
+    .col-lg-4 {
+    flex: 1;
+    padding: 15px;
+    min-width: 280px;
+    }
+</style>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="brand">MimiZozo Foundation</div>
+            <div class="nav-right">
+                <a href="#who-we-are">Who We Are</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#impact">Impact</a>
+                <a href="#join-us">Join Us</a>
+            </div>
+            </nav>
+        </header>
+
+<main>
+
+<section id="who-we-are" class="fade-in">
+    <h1>Who We Are</h1>
+    <p>At MimiZozo Foundation, we believe that small acts of kindness can transform lives. Our global community of volunteers and donors work tirelessly to bring hope and opportunities to those in need.</p>
+    <img src="img/who we are.png" alt="team working together" class="section-img">
+</section>
+
+<section id="how-it-works" class="fade-in">
+    <h1>How It Works</h1>
+    <p>Through our platform, you can connect directly with trusted charities and fund impactful projects. Transparency, trust, and transformation are at the heart of everything we do.</p>
+    <img src="img/how it works.png" alt="donation process" class="section-img">
+</section>
+
+<section id="impact" class="fade-in">
+    <h1>Our Impact</h1>
+    <p>Thousands of lives improved. Dreams realized. Futures rewritten. Your generosity has a real, measurable impact, creating ripple effects of positive change across communities.</p>
+    <img src="img/impact.png" alt="happy children" class="section-img">
+    <div id="donation-counter">$0</div>
+</section>
+
+<section id="join-us" class="fade-in">
+    <h1>Join Our Journey</h1>
+    <p>Become part of our movement! Whether you are a passionate donor or a dedicated charity leader, together we can build a better world.</p>
+
+    <div class="join-us-container">
+    <div class="join-us-half">
+        <div class="photo" id="donor-photo"></div>
+        <button class="join-button" id="donor-button">I'm a Donor</button>
+    </div>
+
+    <div class="join-us-half">
+        <div class="photo" id="charity-photo"></div>
+        <button class="join-button" id="charity-button">I'm a Charity Owner</button>
+    </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+<div class="container">
+    <div class="row">
+
+    <div class="col-lg-4 col-md-6 footer-section">
+        <h4>About MimiZozo</h4>
+        <p>Driven by passion and fueled by kindness, MimiZozo Foundation empowers individuals and communities to thrive. Every action counts.</p>
+    </div>
+
+    <div class="col-lg-4 col-md-6 footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Our Projects</a></li>
+        <li><a href="#">Partners</a></li>
+        <li><a href="#">FAQs</a></li>
+        <li><a href="#">Contact</a></li>
+        </ul>
+    </div>
+
+    <div class="col-lg-4 col-md-12 footer-section">
+        <h4>Connect With Us</h4>
+        <div class="social">
+        <a href="#"><img src="img/icons/facebook.png" alt="https://www.facebook.com/"></a>
+        <a href="#"><img src="img/icons/instagram.png" alt="instagram"></a>
+        <a href="#"><img src="img/icons/youtube.png" alt="youtube"></a>
+        <a href="#"><img src="img/icons/linkedin.png" alt="linkedin"></a>
+        </div>
+        <p class="mt-3">&copy; 2025 MimiZozo Foundation | All Rights Reserved</p>
+    </div>
+
+    </div>
+</div>
+</footer>
+
+<script>
+// Animate Donations Counter
+let donationAmount = 0;
+function updateDonationCounter() {
+    donationAmount += Math.floor(Math.random() * 20 + 5); 
+    document.getElementById('donation-counter').innerText = '$' + donationAmount;
+}
+setInterval(updateDonationCounter, 1000);
+
+// Redirect Buttons
+document.getElementById("charity-button").addEventListener("click", function() {
+    window.location.href = "http://localhost/projet_js/inscription_association.php";
+});
+
+document.getElementById("donor-button").addEventListener("click", function() {
+    window.location.href = "http://localhost/projet_js/inscription_donateur.php";
+});
+
+// Fade In Sections on Scroll
+const faders = document.querySelectorAll('.fade-in');
+const appearOptions = {
+    threshold: 0.2
+}
+
+const appearOnScroll = new IntersectionObserver(function(entries, appearOnScroll) {
+    entries.forEach(entry => {
+    if (!entry.isIntersecting) {
+        return;
+    } else {
+        entry.target.classList.add('visible');
+        appearOnScroll.unobserve(entry.target);
+    }
+    });
+}, appearOptions);
+
+faders.forEach(fader => {
+    appearOnScroll.observe(fader);
+});
+</script>
+
+</body>
+</html>
